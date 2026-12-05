@@ -4,7 +4,7 @@ import java.util.Scanner;
 
 /*
  * Provides a console-based interface for managing vessel performance records.
- * Accepts vessel details, searches by ID, and displays high-performance vessels.
+ * Separates input, search, and display operations into reusable methods.
  */
 public class UserInterface {
 
@@ -17,6 +17,21 @@ public class UserInterface {
         int numberOfVessels = Integer.parseInt(scanner.nextLine());
 
         // Read and store vessel details
+        addVessels(scanner, vesselUtil, numberOfVessels);
+
+        // Search for a vessel using its ID
+        searchVessel(scanner, vesselUtil);
+
+        // Display vessels having the highest average speed
+        displayHighPerformanceVessels(vesselUtil);
+
+        scanner.close();
+    }
+
+    // Reads vessel details and adds them to the vessel list
+    private static void addVessels(
+            Scanner scanner, VesselUtil vesselUtil, int numberOfVessels) {
+
         for (int i = 0; i < numberOfVessels; i++) {
 
             String input = scanner.nextLine();
@@ -33,8 +48,12 @@ public class UserInterface {
 
             vesselUtil.addVesselPerformance(vessel);
         }
+    }
 
-        // Search for a vessel using its ID
+    // Searches for a vessel and displays its details if found
+    private static void searchVessel(
+            Scanner scanner, VesselUtil vesselUtil) {
+
         String searchId = scanner.nextLine();
         Vessel searchedVessel = vesselUtil.getVesselById(searchId);
 
@@ -43,8 +62,12 @@ public class UserInterface {
         } else {
             System.out.println("Vessel Id " + searchId + " not found");
         }
+    }
 
-        // Display all vessels with the highest average speed
+    // Displays all vessels having the highest average speed
+    private static void displayHighPerformanceVessels(
+            VesselUtil vesselUtil) {
+
         System.out.println("High performance vessels are");
 
         List<Vessel> highPerformanceVessels =
@@ -53,12 +76,11 @@ public class UserInterface {
         for (Vessel vessel : highPerformanceVessels) {
             displayVessel(vessel);
         }
-
-        scanner.close();
     }
 
     // Displays vessel details in the required output format
     private static void displayVessel(Vessel vessel) {
+
         System.out.println(
                 vessel.getVesselId() + " | "
                         + vessel.getVesselName() + " | "
