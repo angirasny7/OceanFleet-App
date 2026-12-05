@@ -41,4 +41,33 @@ public class VesselUtil {
 
         return null;
     }
+    // Returns all vessels having the highest average speed
+    public List<Vessel> getHighPerformanceVessels() {
+
+        List<Vessel> highPerformanceVessels = new ArrayList<>();
+
+        // Return an empty list if no vessels are available
+        if (vesselList.isEmpty()) {
+            return highPerformanceVessels;
+        }
+
+        // Assume the first vessel has the highest speed initially
+        double maxSpeed = vesselList.get(0).getAverageSpeed();
+
+        // Find the maximum average speed
+        for (Vessel vessel : vesselList) {
+            if (vessel.getAverageSpeed() > maxSpeed) {
+                maxSpeed = vessel.getAverageSpeed();
+            }
+        }
+
+        // Collect every vessel whose speed equals the maximum speed
+        for (Vessel vessel : vesselList) {
+            if (vessel.getAverageSpeed() == maxSpeed) {
+                highPerformanceVessels.add(vessel);
+            }
+        }
+
+        return highPerformanceVessels;
+    }
 }
